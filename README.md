@@ -1,43 +1,49 @@
-# SnapBuddy Photobooth
+# SnapBuddy for Raspberry Pi OS Lite
 
-SnapBuddy is a local-first photobooth with Clicky, the camera robot mascot. It has a live camera preview, a countdown photo-strip mode, themes and frames, a local gallery, and direct printing to the D21 thermal printer over Bluetooth Low Energy.
+SnapBuddy is a Pi-only photobooth targeting **Raspberry Pi OS Lite (32-bit, Trixie)** on Raspberry Pi 3. It uses the Pi's CSI camera through `rpicam-apps-lite`, Chromium in a Wayland kiosk, and the D21 thermal printer over Bluetooth Low Energy. It is not configured to run on Windows, macOS, or a general desktop Linux installation.
 
-## Hold Enter to snap and print
+## Install on a fresh Pi OS Lite card
 
-Open the booth page and hold **Enter** while the Booth screen is active. SnapBuddy captures a single-photo keepsake, saves it in the local gallery, and sends it to the D21. Keep holding Enter for another photo; release it to stop. The live camera preview starts when the booth opens. The browser may ask you to allow camera access.
+1. Use Raspberry Pi Imager to write **Raspberry Pi OS Lite (32-bit)** based on Trixie. Set the user, password, locale, Wi-Fi, and hostname in Imager before writing the card.
+2. Boot the Pi with a display and keyboard connected. Sign in with the account you created. Connect the Arducam ribbon cable with the Pi powered off, and turn on the D21 printer.
+3. Copy or clone this private repository onto the Pi, open a terminal in the `snapbuddy-photobooth` folder, and run:
 
-Printer jobs run one at a time. After each completed job the server enforces a six-second cool-down before starting another, including when Enter is held continuously. The current print already in progress finishes after Enter is released.
-
-The regular **Let’s take pics** button still makes the configured one/three/four-photo strip with a countdown. Its result can be saved or sent to the D21 with **Print on D21**.
-
-## Run on a Windows PC
-
-Install Python 3.11 or newer. In PowerShell, from the project folder, create and activate a virtual environment, install the BLE and image libraries, and start the local app:
-
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r .\printer_tools\requirements.txt
-python .\server.py --host 127.0.0.1 --port 8787
+```sh
+chmod +x install-pi.sh
+./install-pi.sh
 ```
 
-Open <http://127.0.0.1:8787> in a browser. Connect a USB webcam or built-in PC camera, turn on the D21, and allow camera access when the browser asks. The server stays bound to the PC itself; images are saved under `Pictures\SnapBuddy` on that computer.
+The installer checks for Raspberry Pi OS Trixie, then adds the Wayland desktop and Raspberry Pi applications package (which includes Chromium), installs the Pi camera, Python BLE/image, and Bluetooth packages, and configures the SnapBuddy kiosk autostart. Raspberry Pi OS Lite starts without a graphical desktop; these packages add the components SnapBuddy needs while keeping the base install Lite. Raspberry Pi documents the Lite-to-Wayland package path [here](https://www.raspberrypi.com/documentation/computers/os.html#convert-raspberry-pi-os-lite-into-raspberry-pi-os-desktop).
 
-## Run on Raspberry Pi OS
+Enable automatic desktop login, then reboot:
 
-Use a Raspberry Pi with a supported CSI camera or USB webcam. Install Python 3, Bluetooth and the camera stack for your Raspberry Pi OS, then install the Python packages above. Start `server.py` and open `http://127.0.0.1:8787` on the Pi. The D21 must be powered on and nearby. `rpicam-hello --list-cameras` can confirm that Raspberry Pi OS sees a CSI camera.
+```sh
+sudo raspi-config
+```
 
-## D21 printer
+Choose **System Options → Boot / Auto Login → Desktop Autologin**, finish, and run `sudo reboot`. SnapBuddy opens full-screen after login at `http://127.0.0.1:8787`.
 
-The D21 was discovered with the `FF00` GATT service and the writable/notify `FF02` characteristic. The bundled LuckPrinter-style raster sender successfully printed a test image. Similar model names can use different firmware, so compatibility is based on this tested printer.
+## Use the booth
 
-The app uses [printer_tools/luckprinter_d21.py](printer_tools/luckprinter_d21.py) to convert images to a 384-pixel-wide, one-bit monochrome raster and send them in BLE-sized chunks. `server.py` handles printer discovery and connections using Bleak. The six-second cool-down avoids immediately stacking thermal print jobs; the printer firmware may also manage its own thermal protection.
+- The live Arducam preview starts when the booth opens. The app captures preview frames through `rpicam-still`; no browser camera permission is needed.
+- Hold **Enter** on a keyboard connected to the Pi to capture, save, and print a single-photo keepsake. Release Enter to stop. A print already in progress will finish.
+- Printer jobs are serialized, with a six-second cool-down after each completed D21 job before the next can start.
+- **Let’s take pics** creates a countdown photo strip. The result can be saved or sent to the D21.
+- **Gallery**, **Looks & frames**, and **Studio setup** stay available from the on-screen controls.
 
-## Project files
+Photos are stored locally in `~/Pictures/SnapBuddy`. The server listens only on loopback; the booth is intended to run on the Pi display and is not exposed to your network.
 
-- `index.html`, `app.css`, `app.js`, `mascot.svg`: photobooth interface and Clicky mascot.
-- `server.py`: local web server, camera snapshot endpoint, photo storage and D21 print endpoint.
-- `printer_tools/`: D21 sender, BLE GATT scanner and Python package requirements.
-Photos stay on the computer running the app. The server binds to loopback by default and does not provide a cloud upload feature.
+## Camera and printer notes
+
+The camera path expects an Arducam CSI sensor supported by the Raspberry Pi camera stack. Raspberry Pi OS Lite includes the camera CLI package `rpicam-apps-lite`; check detection from the Pi terminal with:
+
+```sh
+rpicam-hello --list-cameras
+```
+
+The exact Arducam 5 MP board and sensor revision affects compatibility. The D21 sender uses its tested LuckPrinter-style raster protocol on GATT service `FF00`, characteristic `FF02`. Keep the printer powered on and nearby. Raspberry Pi OS's Lite camera package is documented [here](https://www.raspberrypi.com/documentation/accessories/camera-software.html#rpicam-apps).
+
+## Manual operation
+
+The installer creates `~/snapbuddy-photobooth/start-kiosk.sh` and a Labwc autostart entry. To start the app without rebooting, run that script from the Pi's graphical session. To stop the kiosk, press `Alt+F4` on the connected keyboard.
 
