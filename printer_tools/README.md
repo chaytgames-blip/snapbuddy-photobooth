@@ -1,26 +1,22 @@
-# D21 BLE printer tools
+# D21 BLE printer tools on Raspberry Pi OS Lite
 
-SnapBuddy uses the bundled LuckPrinter-style sender to render booth photos to a 384-pixel-wide, 1-bit raster and send them to the D21 over BLE. The printer is discovered by its advertised name. Keep it powered on and nearby.
+The installer adds the Debian Raspberry Pi OS packages `python3-bleak`, `python3-pil`, and `bluez`. Run the scanner and sender with the system `python3`; do not use `sudo pip` or install into system Python with pip.
 
-The D21 used for development exposes the `FF00` service and writable/notify `FF02` characteristic. The sender printed a test image successfully on that device.
+The D21 used for development exposes service `FF00` and writable/notify characteristic `FF02`. The bundled LuckPrinter-style sender successfully printed a test raster on that printer. Keep the D21 on and nearby.
 
-Install the dependencies from the repository root in a Python virtual environment:
+List nearby BLE devices or inspect services by name/address:
 
-```powershell
-python -m pip install -r .\printer_tools\requirements.txt
+```sh
+python3 printer_tools/scan_d21_gatt.py --list-only
+python3 printer_tools/scan_d21_gatt.py --name D21
 ```
 
-The read-only GATT scanner can list nearby BLE devices or inspect services by name/address:
+For a standalone test or image print:
 
-```powershell
-python .\printer_tools\scan_d21_gatt.py --list-only
-python .\printer_tools\scan_d21_gatt.py --name D21
+```sh
+python3 printer_tools/luckprinter_d21.py test --width 384
+python3 printer_tools/luckprinter_d21.py image ~/Pictures/SnapBuddy/example.png --width 384 --dither
 ```
 
-For a standalone test print or image print:
-
-```powershell
-python .\printer_tools\luckprinter_d21.py test --width 384
-python .\printer_tools\luckprinter_d21.py image path\to\photo.png --width 384 --dither
-```
+SnapBuddy's web app calls the same sender. It prints at 384 pixels wide and enforces a six-second cool-down after each completed print job before allowing another.
 
