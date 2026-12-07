@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 280" role="img" aria-label="A cheerful boxy gray robot holding a camera">
+  <g stroke="#212124" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M62 102 10 131l10 18 51-29M158 102l51 29-10 18-51-29" fill="#858585"/>
+    <path d="M83 211h18v53H82zM120 211h20v48h-20z" fill="#858585"/>
+    <path d="M67 17h88v70H67z" fill="#858585"/>
+    <path d="M88 34v18m46-18v18" fill="none" stroke-width="6"/>
+    <path d="M76 72v-9m0 9h70m0-9v9" fill="none" stroke-width="4"/>
+    <path d="M82 88h57v20H82zM82 108h57v106H82z" fill="#858585"/>
+    <path d="M83 127h55v26H83z" fill="#fbf8f1" stroke-width="5"/>
+    <path d="m86 145 13-13 9 13 11-18 10 18 9-13" fill="none" stroke="#a61e38" stroke-width="4"/>
+    <path d="M174 103h39v24h-39z" fill="#08080a" stroke-width="5"/>
+    <circle cx="195" cy="115" r="8" fill="#fbf8f1" stroke-width="4"/>
+  </g>
+  <path d="M179 91h16v11h-16z" fill="#a61e38" stroke="#212124" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M78 74h3M145 74h3" stroke="#212124" stroke-width="3" stroke-linecap="round"/>
+</svg>
+
