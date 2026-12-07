@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serve SnapBuddy OS locally and keep photo strips on this Raspberry Pi."""
+"""Serve the SnapBuddy Raspberry Pi OS Lite photobooth locally."""
 from __future__ import annotations
 
 import argparse
@@ -177,7 +177,7 @@ def main() -> None:
     args = parser.parse_args()
     PHOTO_DIR.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer((args.host, args.port), SnapBuddyHandler)
-    print(f"SnapBuddy OS running at http://{args.host}:{args.port}")
+    print(f"SnapBuddy for Raspberry Pi OS Lite running at http://{args.host}:{args.port}")
     print(f"Photo strips are saved to {PHOTO_DIR}")
     try:
         server.serve_forever()
