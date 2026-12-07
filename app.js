@@ -157,21 +157,7 @@
     saveState();
   }
   async function startCamera() {
-    if (state.stream && state.stream.active) return true;
-    if (navigator.mediaDevices?.getUserMedia) {
-      try {
-        state.stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' }, audio: false });
-        const video = $('#cameraVideo');
-        video.srcObject = state.stream;
-        await video.play();
-        state.cameraBackend = 'webcam';
-        $('#cameraStage').classList.add('camera-live');
-        $('#cameraStatus').textContent = 'CAMERA READY';
-        $('#cameraHint').textContent = 'Looking good! Your camera stays on this device.';
-        $('#cameraCheck').innerHTML = '<span class="button-icon">✓</span> Camera ready';
-        return true;
-      } catch { /* A CSI camera may not be exposed as a Chromium webcam. */ }
-    }
+    if (state.cameraBackend === 'csi' && state.csiTimer) return true;
     try {
       const first = await csiStill();
       const preview = $('#csiPreview');
@@ -191,9 +177,9 @@
       }, 1600);
       return true;
     } catch {
-      $('#cameraStatus').textContent = 'CAMERA NOT FOUND';
-      $('#cameraHint').textContent = 'Check the Arducam ribbon cable and sensor in rpicam.';
-      toast('I couldn’t see a camera. Check the ribbon cable and camera connection.');
+      $('#cameraStatus').textContent = 'ARDUCAM NOT FOUND';
+      $('#cameraHint').textContent = 'Check the Arducam ribbon cable and sensor with rpicam.';
+      toast('I couldn’t find the Arducam. Check its ribbon cable and run rpicam-hello --list-cameras.');
       return false;
     }
   }
@@ -402,7 +388,7 @@
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ image, name })
         });
-        if (!savedResponse.ok) throw new Error('Could not save this photo on the booth computer.');
+        if (!savedResponse.ok) throw new Error('Could not save this photo on the Raspberry Pi.');
         const saved = await savedResponse.json();
         state.currentStrip = image;
         state.currentName = name;
@@ -496,7 +482,7 @@
     win.document.write(`<!doctype html><html><head><title>SnapBuddy keepsake</title><style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:#fff;font-family:Arial}img{max-width:95vw;max-height:95vh;object-fit:contain}@media print{img{max-height:95vh}}</style></head><body><img src="${safeSrc}" onload="setTimeout(()=>window.print(),250)"></body></html>`);
     win.document.close();
   }
-  function openHelp() { toast('Tip: check camera access first, then let Clicky count you in. Photos stay on this Pi.', 4300); }
+  function openHelp() { toast('Tip: check the Arducam ribbon and D21 connection, then let Clicky count you in. Photos stay on this Pi.', 4300); }
 
   // Main navigation and setup choices.
   $$('.nav-item').forEach(button => button.addEventListener('click', () => navigate(button.dataset.page)));
