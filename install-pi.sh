@@ -19,6 +19,10 @@ if [[ "${VERSION_CODENAME:-}" != "trixie" ]]; then
   echo "This installer targets Raspberry Pi OS Lite (Trixie). Found ${VERSION_CODENAME:-unknown}." >&2
   exit 1
 fi
+if ! dpkg-query -W -f='${Status}' rpicam-apps-lite 2>/dev/null | grep -q '^install ok installed$'; then
+  echo "This installer expects a fresh Raspberry Pi OS Lite image (rpicam-apps-lite must be preinstalled)." >&2
+  exit 1
+fi
 if ! command -v apt-get >/dev/null 2>&1; then
   echo "APT was not found. This installer requires Raspberry Pi OS Lite." >&2
   exit 1
