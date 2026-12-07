@@ -13,7 +13,7 @@ chmod +x install-pi.sh
 ./install-pi.sh
 ```
 
-The installer checks for Raspberry Pi OS Trixie, then adds the Wayland desktop and Raspberry Pi applications package (which includes Chromium), installs the Pi camera, Python BLE/image, and Bluetooth packages, and configures the SnapBuddy kiosk autostart. Raspberry Pi OS Lite starts without a graphical desktop; these packages add the components SnapBuddy needs while keeping the base install Lite. Raspberry Pi documents the Lite-to-Wayland package path [here](https://www.raspberrypi.com/documentation/computers/os.html#convert-raspberry-pi-os-lite-into-raspberry-pi-os-desktop).
+The installer checks for Raspberry Pi OS Trixie and the Lite camera package that ships with a fresh Lite image, then adds the Wayland desktop and Raspberry Pi applications package (which includes Chromium), installs the Python BLE/image and Bluetooth packages, and configures the SnapBuddy kiosk autostart. Raspberry Pi OS Lite starts without a graphical desktop; these packages add the components SnapBuddy needs while keeping the base install Lite. Raspberry Pi documents the Lite-to-Wayland package path [here](https://www.raspberrypi.com/documentation/computers/os.html#convert-raspberry-pi-os-lite-into-raspberry-pi-os-desktop).
 
 Enable automatic desktop login, then reboot:
 
