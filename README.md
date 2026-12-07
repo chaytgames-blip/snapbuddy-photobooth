@@ -39,7 +39,5 @@ The app uses [printer_tools/luckprinter_d21.py](printer_tools/luckprinter_d21.py
 - `index.html`, `app.css`, `app.js`, `mascot.svg`: photobooth interface and Clicky mascot.
 - `server.py`: local web server, camera snapshot endpoint, photo storage and D21 print endpoint.
 - `printer_tools/`: D21 sender, BLE GATT scanner and Python package requirements.
-- `start-kiosk.sh`: optional Chromium kiosk launcher for a Raspberry Pi desktop.
-
 Photos stay on the computer running the app. The server binds to loopback by default and does not provide a cloud upload feature.
 
