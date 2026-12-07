@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8f1">
+  <title>SnapBuddy Photobooth</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#booth" aria-label="SnapBuddy home">
+        <img src="mascot.svg" alt="" class="brand-mascot">
+        <span><b>snapbuddy</b><small>PHOTOBOOTH</small></span>
+      </a>
+      <div class="side-label">YOUR STUDIO</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="booth"><span class="nav-icon">▣</span> Booth <span class="nav-dot"></span></button>
+        <button class="nav-item" data-page="gallery"><span class="nav-icon">▦</span> Gallery <span class="nav-count" id="galleryCount">0</span></button>
+        <button class="nav-item" data-page="looks"><span class="nav-icon">✳</span> Looks & frames</button>
+      </nav>
+      <div class="side-label side-label-lower">MAKE IT YOURS</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-page="setup"><span class="nav-icon">⚙</span> Studio setup</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="mascot-note">
+        <img src="mascot.svg" alt="SnapBuddy the camera robot">
+        <div><b id="sidebarMascotName">Meet Clicky!</b><span>Your tiny photo assistant</span></div>
+        <span class="sparkle">✦</span>
+      </div>
+      <div class="sidebar-foot"><span class="online-dot"></span><span>All your moments stay on this booth computer</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>MY STUDIO</span><span class="crumb-slash">/</span><b id="pageTitle">Booth</b></div>
+        <div class="top-actions"><div class="local-pill"><span class="online-dot"></span> PRIVATE & LOCAL</div><button class="icon-button" id="helpButton" aria-label="Open quick help">?</button><button class="avatar-button" id="openSetup" aria-label="Open studio setup">C</button></div>
+      </header>
+
+      <section class="page-view active" id="page-booth">
+        <div class="page-heading">
+          <div><p class="eyebrow">YOUR LITTLE CORNER OF HAPPY</p><h1>Ready when <span>you are.</span></h1><p class="subhead">Grab a friend, pick a pose, and let the good times develop.</p></div>
+          <div class="today-chip"><span class="sun-icon">☼</span><div><b id="todayLabel">A lovely day</b><small>is a good day for a photo</small></div></div>
+        </div>
+        <div class="booth-grid">
+          <div class="preview-card">
+            <div class="preview-top"><div class="live-label"><span class="live-dot"></span><span id="cameraStatus">CAMERA CHECK</span></div><button class="flip-button" id="flipCamera"><span>↔</span> Mirror view</button></div>
+            <div class="camera-stage" id="cameraStage">
+              <video id="cameraVideo" autoplay playsinline muted></video>
+              <img id="csiPreview" alt="Arducam preview" hidden>
+              <div class="camera-placeholder" id="cameraPlaceholder">
+                <div class="placeholder-sun">✦</div>
+                <img src="mascot.svg" alt="Clicky says hi" class="stage-mascot">
+                <span class="placeholder-tag">YOUR PREVIEW GOES HERE</span>
+                <span class="placeholder-tip">Tap “Check camera” to peek in</span>
+              </div>
+              <div class="stage-corner corner-a"></div><div class="stage-corner corner-b"></div><div class="stage-corner corner-c"></div><div class="stage-corner corner-d"></div>
+              <div class="countdown-overlay" id="countdownOverlay" aria-live="assertive"><span id="countdownNumber">3</span></div>
+              <div class="flash-overlay" id="flashOverlay"></div>
+              <div class="frame-overlay" id="frameOverlay" aria-hidden="true"></div>
+              <div class="preview-bottom"><span>✦ &nbsp; STRIKE A SILLY POSE &nbsp; ✦</span><span id="shotProgress">READY FOR YOUR FIRST SNAP</span></div>
+            </div>
+            <div class="preview-controls"><button class="button button-secondary" id="cameraCheck"><span class="button-icon">◉</span> Check camera</button><div class="camera-hint" id="cameraHint">Camera access stays on this device.</div><button class="button button-primary" id="startSession"><span>Let’s take pics</span><span class="button-arrow">→</span></button></div>
+            <div class="hold-enter-hint"><kbd>ENTER</kbd><span>Hold to snap and print · 6-second D21 cool-down</span></div>
+          </div>
+          <div class="setup-column">
+            <div class="quick-card">
+              <div class="card-kicker"><span class="kicker-icon">✳</span> YOUR NEXT PHOTO</div>
+              <h2>Make a<br><span>mini masterpiece.</span></h2>
+              <p>Your booth is set up for <b id="sessionModeText">a classic photo strip</b>. Ready, set, cheesin’!</p>
+              <div class="session-stats"><div><span class="stat-icon pink">◷</span><span><small>COUNTDOWN</small><b id="countdownSettingLabel">3 seconds</b></span></div><div><span class="stat-icon yellow">▦</span><span><small>SNAPS</small><b id="shotSettingLabel">4 photos</b></span></div></div>
+              <button class="text-link" data-go="setup">Tweak your setup <span>↗</span></button>
+            </div>
+            <div class="fun-card"><div class="fun-sticker">✦</div><p class="eyebrow">CLICKY’S LITTLE TIP</p><p id="tipText">The best pose is the one that makes you laugh.</p><button class="tip-refresh" id="newTip" aria-label="Show another tip">↻</button></div>
+          </div>
+        </div>
+        <div class="under-booth"><div class="welcome-strip"><span class="strip-sparkle">✷</span><div><b>Good photos, no fuss.</b><span>Just you, your people, and a little bit of Clicky magic.</span></div></div><button class="text-link all-photos-link" data-go="gallery">See all your photos <span>→</span></button></div>
+      </section>
+
+      <section class="page-view" id="page-gallery">
+        <div class="page-heading simple-heading"><div><p class="eyebrow">THE GOOD STUFF</p><h1>Your happy <span>little gallery.</span></h1><p class="subhead">Made right here. Kept right here. Yours to keep forever.</p></div><button class="button button-primary" data-go="booth">Take more photos <span class="button-arrow">→</span></button></div>
+        <div class="gallery-toolbar"><div class="gallery-filter"><button class="filter-button selected" data-filter="all">Everything <span id="allCount">0</span></button><button class="filter-button" data-filter="strips">Photo strips</button></div><span class="gallery-local"><span class="online-dot"></span> Stored on this device</span></div>
+        <div class="gallery-grid" id="galleryGrid"><div class="empty-gallery"><div class="empty-art"><img src="mascot.svg" alt=""></div><h2>Your gallery is waiting to get happy.</h2><p>Take your first set of snaps and they’ll show up here.</p><button class="button button-primary" data-go="booth">Let’s make a memory <span class="button-arrow">→</span></button></div></div>
+      </section>
+
+      <section class="page-view" id="page-looks">
+        <div class="page-heading simple-heading"><div><p class="eyebrow">A LITTLE PERSONALITY</p><h1>Pick your <span>photo mood.</span></h1><p class="subhead">Give your booth its own vibe. Change it whenever the mood strikes.</p></div></div>
+        <div class="look-section"><div class="section-heading"><div><h2>Color mood</h2><p>Choose the colors that feel like you.</p></div></div><div class="theme-grid" id="themeGrid"></div></div>
+        <div class="look-section"><div class="section-heading"><div><h2>Photo strip frame</h2><p>Set the finishing touch for your keepsakes.</p></div></div><div class="frame-grid" id="frameGrid"></div></div>
+        <div class="mascot-custom"><img src="mascot.svg" alt="Clicky the robot"><div class="mascot-custom-copy"><p class="eyebrow">YOUR SIDEKICK</p><h2>Every studio needs a Clicky.</h2><p>That little robot in your drawing is the heart of this booth. Give them a name and they’ll cheer you on.</p></div><label class="input-label">MASCOT NAME<input id="mascotNameInput" maxlength="18" value="Clicky" autocomplete="off"></label><button class="button button-primary" id="saveMascotName">Save name</button></div>
+      </section>
+
+      <section class="page-view" id="page-setup">
+        <div class="page-heading simple-heading"><div><p class="eyebrow">YOUR BOOTH, YOUR RULES</p><h1>Studio <span>setup.</span></h1><p class="subhead">Make the booth feel right for your space, your people, and your kind of fun.</p></div><button class="button button-soft" id="reopenOnboarding">✦ &nbsp; Setup tour</button></div>
+        <div class="settings-layout"><div class="settings-main">
+          <div class="settings-card"><div class="section-heading"><div><p class="eyebrow">THE PHOTO SESSION</p><h2>Make it your kind of booth</h2><p>These are ready to go as soon as you save them.</p></div><span class="settings-icon pink">◉</span></div>
+            <div class="setting-row"><div><b>Countdown</b><small>How long to get your pose ready?</small></div><div class="segmented" id="timerOptions"><button data-timer="3">3 sec</button><button data-timer="5">5 sec</button><button data-timer="10">10 sec</button></div></div>
+            <div class="setting-row"><div><b>Photos per session</b><small>Clicky will snap them one at a time.</small></div><div class="segmented" id="shotOptions"><button data-shots="1">1</button><button data-shots="3">3</button><button data-shots="4">4</button></div></div>
+            <div class="setting-row"><div><b>Mirror preview</b><small>Show yourself as you’d see yourself in a mirror.</small></div><button class="toggle" id="mirrorToggle" role="switch" aria-checked="true" aria-label="Mirror preview"><span></span></button></div>
+            <div class="setting-row"><div><b>Camera flash effect</b><small>A little screen flash when each photo is taken.</small></div><button class="toggle on" id="flashToggle" role="switch" aria-checked="true" aria-label="Camera flash effect"><span></span></button></div>
+          </div>
+          <div class="settings-card"><div class="section-heading"><div><p class="eyebrow">YOUR KEEPSAKES</p><h2>Where the memories go</h2><p>Photos are saved on the computer running your booth.</p></div><span class="settings-icon yellow">♡</span></div><div class="storage-row"><span class="storage-icon">▣</span><div><b>On this booth computer</b><small id="storagePathLabel">~/Pictures/SnapBuddy</small></div><span class="storage-badge">PRIVATE</span></div><div class="settings-note">No account, no cloud upload, no strangers peeking. Plug in a USB drive any time to back up the photo folder.</div></div>
+          <div class="settings-card"><div class="section-heading"><div><p class="eyebrow">THE HARDWARE</p><h2>Everything in its place</h2><p>A tiny checklist for your real-world setup.</p></div><span class="settings-icon mint">⌘</span></div><div class="checklist" id="hardwareChecklist"><label><input type="checkbox" data-check="display"> <span><b>Display mounted</b><small>Touch screen or monitor, around arm’s length away.</small></span></label><label><input type="checkbox" data-check="camera"> <span><b>Camera plugged in</b><small>USB webcam, or Pi camera enabled for Chromium.</small></span></label><label><input type="checkbox" data-check="light"> <span><b>Soft light nearby</b><small>Face the light; avoid a bright window behind you.</small></span></label><label><input type="checkbox" data-check="print"> <span><b>Printer connected <em>(optional)</em></b><small>Print a keepsake from the gallery after your session.</small></span></label></div></div>
+        </div><aside class="settings-side"><div class="side-setup-card"><img src="mascot.svg" alt="Clicky"><p class="eyebrow">LOOKING GOOD!</p><h2>Your booth,<br>at a glance.</h2><div class="summary-list"><div><span>Color mood</span><b id="summaryTheme">Peachy keen</b></div><div><span>Photo frame</span><b id="summaryFrame">Classic strip</b></div><div><span>Countdown</span><b id="summaryTimer">3 seconds</b></div><div><span>Session</span><b id="summaryShots">4 photos</b></div></div><button class="button button-primary full-button" data-go="booth">Back to the booth <span>→</span></button></div><div class="help-card"><span>✦</span><div><b>Need a hand?</b><p>Ask Clicky for a hint, or check the quick-start guide that came with your booth.</p></div><button class="text-link" id="helpLink">Quick tips →</button></div></aside></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="onboarding-card"><button class="modal-close" id="closeOnboarding" aria-label="Close setup">×</button><div class="onboarding-progress"><span class="progress-step active"></span><span class="progress-step"></span><span class="progress-step"></span></div>
+      <div class="onboarding-page active" data-step="0"><div class="welcome-illustration"><div class="welcome-spark spark-one">✦</div><div class="welcome-spark spark-two">✷</div><img src="mascot.svg" alt="Clicky, your photo robot"></div><p class="eyebrow">HELLO, NEW FRIEND</p><h2 id="onboardingTitle">Welcome to your<br><span>happy place.</span></h2><p class="onboarding-copy">I’m Clicky! Your new photo sidekick. Let’s get your little booth ready for a whole lot of silly faces and favorite people.</p><div class="onboarding-actions"><button class="button button-primary full-button" data-next>Let’s set things up <span class="button-arrow">→</span></button><button class="skip-link" id="skipOnboarding">I’ll look around first</button></div></div>
+      <div class="onboarding-page" data-step="1"><div class="wizard-icon">◉</div><p class="eyebrow">STEP 1 OF 2 · THE SESSION</p><h2>How should your<br><span>photos feel?</span></h2><p class="onboarding-copy">Pick a starting point. You can always change the details later.</p><div class="wizard-options"><button class="wizard-option selected" data-preset="party"><span class="option-emoji">🎉</span><span><b>Party strip</b><small>4 snaps · 3 second countdown</small></span><span class="radio-dot"></span></button><button class="wizard-option" data-preset="quick"><span class="option-emoji">⚡</span><span><b>Quick & easy</b><small>1 snap · 3 second countdown</small></span><span class="radio-dot"></span></button><button class="wizard-option" data-preset="slow"><span class="option-emoji">🌼</span><span><b>Take your time</b><small>3 snaps · 10 second countdown</small></span><span class="radio-dot"></span></button></div><div class="onboarding-actions"><button class="button button-primary full-button" data-next>Pick a photo mood <span class="button-arrow">→</span></button><button class="skip-link" data-back>Go back</button></div></div>
+      <div class="onboarding-page" data-step="2"><div class="wizard-icon mood-icon">✳</div><p class="eyebrow">STEP 2 OF 2 · THE VIBE</p><h2>Choose your<br><span>happy colors.</span></h2><p class="onboarding-copy">This is your booth. Make it feel like your booth.</p><div class="wizard-themes" id="wizardThemes"></div><div class="onboarding-actions"><button class="button button-primary full-button" id="finishOnboarding">All set, let’s go <span class="button-arrow">→</span></button><button class="skip-link" data-back>Go back</button></div></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><div class="result-card"><button class="modal-close" id="closeResult" aria-label="Close result">×</button><div class="result-confetti">✦　✿　✧</div><p class="eyebrow">A LITTLE KEEPSAKE</p><h2 id="resultTitle">You look <span>like a memory.</span></h2><p class="result-copy" id="resultCopy">Clicky made you a photo strip!</p><img class="result-image" id="resultImage" alt="Your new photobooth strip"><div class="result-actions"><button class="button button-primary" id="savePhoto">Save my photos <span class="button-arrow">↓</span></button><button class="button button-secondary" id="printPhoto">Print on D21</button></div><button class="text-link result-back" id="againButton">That was fun — take more →</button></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
